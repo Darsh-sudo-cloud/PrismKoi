@@ -10,6 +10,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
+  <img src="https://img.shields.io/badge/open%20source-yes-brightgreen.svg" alt="Open source">
+  <img src="https://img.shields.io/badge/PRs-welcome-ff69b4.svg" alt="PRs welcome">
+  <img src="https://img.shields.io/badge/built%20with-JavaScript-f7df1e.svg" alt="Built with JavaScript">
+  <img src="https://img.shields.io/badge/three.js-r160-black.svg" alt="Three.js">
+  <img src="https://img.shields.io/badge/no-build%20step-orange.svg" alt="No build step">
+  <img src="https://img.shields.io/github/stars/Darsh-sudo-cloud/PrismKoi?style=social" alt="GitHub stars">
 </p>
 
 ---
