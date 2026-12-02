@@ -1,11 +1,13 @@
 import { extractPalette, rgbToHex } from "./extract.js";
 import { toCssVariables, toTailwind, toJson } from "./export.js";
 import { checkAllPairs } from "./contrast.js";
+import { describeMood } from "./mood.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
 const canvas = document.getElementById("work-canvas");
 const statusText = document.getElementById("status");
+const moodText = document.getElementById("mood");
 const paletteEl = document.getElementById("palette");
 const contrastSection = document.getElementById("contrast");
 const contrastList = document.getElementById("contrast-list");
@@ -22,6 +24,7 @@ fileInput.addEventListener("change", (event) => {
   if (!file) return;
 
   statusText.textContent = "Reading photo...";
+  moodText.textContent = "";
   paletteEl.innerHTML = "";
   contrastSection.hidden = true;
   exportSection.hidden = true;
@@ -36,6 +39,8 @@ fileInput.addEventListener("change", (event) => {
 
     showPalette(currentPalette);
     statusText.textContent = `Found ${currentPalette.length} main colors.`;
+
+    showMood(currentPalette);
 
     showContrast(currentPalette);
     contrastSection.hidden = false;
@@ -59,6 +64,17 @@ copyBtn.addEventListener("click", async () => {
     console.error(err);
   }
 });
+
+// Shows the mood name and description for the palette.
+function showMood(palette) {
+  const mood = describeMood(palette);
+  moodText.innerHTML = `Mood: <strong>${mood.name}</strong>`;
+
+  const detail = document.createElement("span");
+  detail.className = "mood-detail";
+  detail.textContent = mood.description;
+  moodText.append(document.createElement("br"), detail);
+}
 
 // Writes the code for the selected format into the output box.
 function updateExport() {

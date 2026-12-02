@@ -171,3 +171,12 @@ main {
   background: #fde0e0;
   color: #8a1d1d;
 }
+.mood {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+.mood-detail {
+  font-size: 0.9rem;
+  color: #555;
+}
