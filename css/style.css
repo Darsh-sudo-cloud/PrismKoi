@@ -43,6 +43,16 @@ main {
   border-radius: var(--radius);
 }
 
+.mood {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+.mood-detail {
+  font-size: 0.9rem;
+  color: #555;
+}
+
 .palette {
   display: flex;
   flex-wrap: wrap;
@@ -67,47 +77,99 @@ main {
   padding: 0.4rem;
   background: #fff;
 }
-.export {
+
+.live-preview {
   margin-top: 2rem;
-  text-align: left;
 }
 
-.export h2 {
+.live-preview h2 {
   font-size: 1.1rem;
   text-align: center;
 }
 
-.export-controls {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-
-.export select,
-.export button {
-  padding: 0.5rem 0.9rem;
+.mockup {
+  max-width: 520px;
+  margin: 1rem auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
-  font: inherit;
-  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  font-family: system-ui, sans-serif;
+  background: var(--p-bg);
+  color: var(--p-text);
 }
 
-#export-output {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  padding: 1rem;
-  border-radius: var(--radius);
-  overflow-x: auto;
-  font-size: 0.85rem;
-  white-space: pre;
+.mockup-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--p-accent);
+  color: var(--p-accent-text);
 }
-.contrast {
+
+.mockup-card {
+  padding: 1.25rem;
+}
+
+.mockup-card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--p-text);
+}
+
+.mockup-card p {
+  margin: 0 0 1rem;
+  opacity: 0.8;
+}
+
+.mockup-btn {
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--p-primary);
+}
+
+.mockup-btn.primary {
+  background: var(--p-primary);
+  color: var(--p-primary-text);
+}
+
+.mockup-btn.outline {
+  background: transparent;
+  color: var(--p-primary);
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.role-chip {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.contrast,
+.export {
   margin-top: 2rem;
 }
 
-.contrast h2 {
+.contrast h2,
+.export h2 {
   font-size: 1.1rem;
   text-align: center;
 }
@@ -171,12 +233,30 @@ main {
   background: #fde0e0;
   color: #8a1d1d;
 }
-.mood {
-  margin: 0.5rem 0 0;
-  font-size: 1rem;
+
+.export-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
 }
 
-.mood-detail {
-  font-size: 0.9rem;
-  color: #555;
+.export select,
+.export button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#export-output {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.85rem;
+  white-space: pre;
 }

@@ -2,6 +2,7 @@ import { extractPalette, rgbToHex } from "./extract.js";
 import { toCssVariables, toTailwind, toJson } from "./export.js";
 import { checkAllPairs } from "./contrast.js";
 import { describeMood } from "./mood.js";
+import { renderPreview } from "./preview.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
@@ -9,6 +10,9 @@ const canvas = document.getElementById("work-canvas");
 const statusText = document.getElementById("status");
 const moodText = document.getElementById("mood");
 const paletteEl = document.getElementById("palette");
+const previewSection = document.getElementById("live-preview");
+const mockupEl = document.getElementById("mockup");
+const rolesEl = document.getElementById("roles");
 const contrastSection = document.getElementById("contrast");
 const contrastList = document.getElementById("contrast-list");
 const exportSection = document.getElementById("export");
@@ -26,6 +30,7 @@ fileInput.addEventListener("change", (event) => {
   statusText.textContent = "Reading photo...";
   moodText.textContent = "";
   paletteEl.innerHTML = "";
+  previewSection.hidden = true;
   contrastSection.hidden = true;
   exportSection.hidden = true;
 
@@ -41,6 +46,9 @@ fileInput.addEventListener("change", (event) => {
     statusText.textContent = `Found ${currentPalette.length} main colors.`;
 
     showMood(currentPalette);
+
+    renderPreview(currentPalette, mockupEl, rolesEl);
+    previewSection.hidden = false;
 
     showContrast(currentPalette);
     contrastSection.hidden = false;
