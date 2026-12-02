@@ -26,6 +26,10 @@ PrismKoi takes a photo and pulls out its main colors. Each color gets a readable
 
 Everything runs in your browser. Your photos are never uploaded to a server, and no API key or account is needed.
 
+## Access it through
+
+https://darsh-sudo-cloud.github.io/PrismKoi/
+
 ## Features
 
 - **Palette from a photo:** Extracts dominant colors using k-means clustering.
