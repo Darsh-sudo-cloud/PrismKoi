@@ -103,3 +103,71 @@ main {
   font-size: 0.85rem;
   white-space: pre;
 }
+.contrast {
+  margin-top: 2rem;
+}
+
+.contrast h2 {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.contrast-help {
+  font-size: 0.9rem;
+  color: #555;
+  max-width: 520px;
+  margin: 0 auto 1rem;
+}
+
+.contrast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contrast-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.contrast-sample {
+  width: 44px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.contrast-info {
+  flex: 1;
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.badge.pass {
+  background: #d4f5dd;
+  color: #17602b;
+}
+
+.badge.fail {
+  background: #fde0e0;
+  color: #8a1d1d;
+}

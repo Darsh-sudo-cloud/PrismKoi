@@ -1,11 +1,14 @@
 import { extractPalette, rgbToHex } from "./extract.js";
 import { toCssVariables, toTailwind, toJson } from "./export.js";
+import { checkAllPairs } from "./contrast.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
 const canvas = document.getElementById("work-canvas");
 const statusText = document.getElementById("status");
 const paletteEl = document.getElementById("palette");
+const contrastSection = document.getElementById("contrast");
+const contrastList = document.getElementById("contrast-list");
 const exportSection = document.getElementById("export");
 const formatSelect = document.getElementById("format");
 const exportOutput = document.getElementById("export-output");
@@ -20,6 +23,7 @@ fileInput.addEventListener("change", (event) => {
 
   statusText.textContent = "Reading photo...";
   paletteEl.innerHTML = "";
+  contrastSection.hidden = true;
   exportSection.hidden = true;
 
   const url = URL.createObjectURL(file);
@@ -28,11 +32,14 @@ fileInput.addEventListener("change", (event) => {
     const pixels = getPixels(preview);
     const raw = extractPalette(pixels, 6);
 
-    // Store each color as both hex and rgb so every export format can use it.
     currentPalette = raw.map((c) => ({ hex: rgbToHex(c.rgb), rgb: c.rgb }));
 
     showPalette(currentPalette);
     statusText.textContent = `Found ${currentPalette.length} main colors.`;
+
+    showContrast(currentPalette);
+    contrastSection.hidden = false;
+
     exportSection.hidden = false;
     updateExport();
   };
@@ -59,6 +66,32 @@ function updateExport() {
   if (format === "css") exportOutput.textContent = toCssVariables(currentPalette);
   if (format === "tailwind") exportOutput.textContent = toTailwind(currentPalette);
   if (format === "json") exportOutput.textContent = toJson(currentPalette);
+}
+
+// Draws one row per color pair, with a sample showing the text on the background.
+function showContrast(palette) {
+  contrastList.innerHTML = "";
+  for (const pair of checkAllPairs(palette)) {
+    const row = document.createElement("div");
+    row.className = "contrast-row";
+
+    const sample = document.createElement("span");
+    sample.className = "contrast-sample";
+    sample.style.background = pair.b.hex;
+    sample.style.color = pair.a.hex;
+    sample.textContent = "Aa";
+
+    const info = document.createElement("span");
+    info.className = "contrast-info";
+    info.textContent = `${pair.a.hex} on ${pair.b.hex}: ${pair.ratio.toFixed(2)}:1`;
+
+    const badge = document.createElement("span");
+    badge.className = pair.passes ? "badge pass" : "badge fail";
+    badge.textContent = pair.passes ? "Pass" : "Fail";
+
+    row.append(sample, info, badge);
+    contrastList.append(row);
+  }
 }
 
 // Draws the image onto a small canvas and returns its pixels as [r, g, b] arrays.
