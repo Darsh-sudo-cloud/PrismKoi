@@ -548,3 +548,100 @@ optgroup {
   opacity: 1;
   text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
 }
+/* Swatches can be clicked to copy */
+.swatch {
+  cursor: pointer;
+}
+
+/* Drag and drop overlay */
+body.dragging::after {
+  content: "Drop your photo here";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(11, 10, 26, 0.85);
+  border: 3px dashed #f472b6;
+  pointer-events: none;
+}
+
+/* Toast message */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Recent palettes */
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.history-item {
+  display: flex;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+.history-chip {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+/* Color blindness preview */
+.cb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.cb-swatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 110px;
+  height: 80px;
+  padding-bottom: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: #fff;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.drop-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

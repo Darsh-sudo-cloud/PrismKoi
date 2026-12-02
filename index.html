@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PrismKoi · Photo to Color Palette</title>
-  <meta name="description" content="Turn any photo into a color palette with names, moods, contrast checks, and export code.">
+  <meta name="description" content="An open-source tool that turns any photo into a color palette, with names, moods, contrast checks, and export code.">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
     {
@@ -56,7 +56,10 @@
         <button id="download-btn" type="button" class="ghost">Download file</button>
       </div>
 
-      <p class="sidebar-foot">Runs entirely in your browser. MIT licensed.</p>
+      <p class="sidebar-foot">
+        Made by Darsh Vora<br>
+        Runs entirely in your browser. MIT licensed.
+      </p>
     </aside>
 
     <main class="content">
@@ -70,6 +73,7 @@
           <input type="file" id="file-input" accept="image/*">
           <span>Choose a photo</span>
         </label>
+        <p class="drop-hint">or drop a photo anywhere on this page</p>
 
         <img id="preview" alt="Your uploaded photo" hidden>
         <canvas id="work-canvas" hidden></canvas>
@@ -79,6 +83,15 @@
       </section>
 
       <div id="palette" class="palette"></div>
+
+      <section id="history" class="card" hidden>
+        <h2>Recent palettes</h2>
+        <p class="section-help">Click a palette to bring it back. Saved on this device only.</p>
+        <div id="history-list" class="history-list"></div>
+        <div class="controls">
+          <button id="clear-history" type="button">Clear history</button>
+        </div>
+      </section>
 
       <section id="live-preview" class="card" hidden>
         <h2>Live preview</h2>
@@ -108,6 +121,20 @@
         <div id="harmony-palette" class="palette"></div>
       </section>
 
+      <section id="colorblind" class="card" hidden>
+        <h2>Color blindness preview</h2>
+        <p class="section-help">See how the palette may look to people with color vision differences.</p>
+        <div class="controls">
+          <select id="cb-mode" aria-label="Color vision type">
+            <option value="normal">Normal vision</option>
+            <option value="protanopia">Protanopia (red-blind)</option>
+            <option value="deuteranopia">Deuteranopia (green-blind)</option>
+            <option value="tritanopia">Tritanopia (blue-blind)</option>
+          </select>
+        </div>
+        <div id="cb-palette" class="cb-palette"></div>
+      </section>
+
       <section id="contrast" class="card" hidden>
         <h2>Contrast check</h2>
         <p class="section-help">
@@ -121,7 +148,6 @@
         <h2>Code output</h2>
         <pre id="export-output">Upload a photo to generate code.</pre>
       </section>
-      <footer class="site-footer">Made by Darsh Vora</footer>
     </main>
   </div>
 

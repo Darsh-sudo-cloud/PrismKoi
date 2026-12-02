@@ -24,21 +24,25 @@
 
 ## Description
 
-PrismKoi is an open-source web tool that turns any photo into a color palette. Upload a picture and get its main colors, names, mood, contrast checks, and ready-to-paste code for CSS, Tailwind, Android, Flutter, and more. It is free to use, free to read, and free to change. Everything runs in your browser, so your photos never leave your computer.
+PrismKoi is an open-source web tool that turns any photo into a color palette. Upload a picture, or drop it anywhere on the page, and get its main colors, names, mood, contrast checks, a color blindness preview, and ready-to-paste code for CSS, Tailwind, Android, Flutter, and more. It is free to use, free to read, and free to change. Everything runs in your browser, so your photos never leave your computer.
 
 ## Overview
 
 PrismKoi takes a photo and pulls out its main colors. Each color gets a readable name, the palette gets a short mood description, and every color pair is checked against the WCAG readability standard. You can then copy the palette as code for CSS, Tailwind, Android, Flutter, and more.
 
-No API key, account, or server is needed. The whole source code is public on GitHub.
+Everything runs in your browser. Your photos are never uploaded to a server, and no API key, account, or server is needed. The whole source code is public on GitHub.
 
 ## Features
 
 - **Palette from a photo:** Extracts dominant colors using k-means clustering.
+- **Drag and drop:** Drop a photo anywhere on the page, or use the file picker.
+- **Click to copy:** Click any swatch to copy its hex code.
 - **Color naming:** Gives each swatch a readable name, such as "Coral" or "Forest green."
 - **Mood mapping:** Describes the palette's feel, such as "Bold Warm" or "Gentle Fresh."
+- **Recent palettes:** The last eight palettes are saved on your device and can be restored with one click.
 - **Live preview:** Shows the palette on a sample website, assigning colors by role (background, text, primary, accent).
 - **Harmony generator:** Suggests matching colors using complementary, analogous, triadic, split complementary, and monochrome rules.
+- **Color blindness preview:** Shows how the palette may look with protanopia, deuteranopia, or tritanopia.
 - **Contrast checker:** Tests every color pair against the WCAG 4.5:1 standard for normal text.
 - **Export:** Generates code for 20 formats, including CSS, SCSS, Tailwind v3 and v4, React, JSON, Android, iOS, Flutter, GIMP, JASC, GLSL, Three.js, VS Code, Windows Terminal, and CSV.
 - **Animated 3D background:** A starfield, galaxy, and planets that adapt to your palette. Respects the reduced-motion setting.
@@ -49,8 +53,8 @@ No API key, account, or server is needed. The whole source code is public on Git
 - **Color extraction is approximate:** Photos are shrunk to 120 pixels for speed, so fine detail can be lost, and very similar colors may merge into one swatch.
 - **Small naming list:** Color names come from about 45 entries, so some colors get the nearest name rather than an exact one.
 - **Mood is a heuristic:** The mood label is based on average hue, saturation, and lightness. It's a quick summary, not a design judgment.
-- **Contrast checks only pairs:** The tool tests text-on-background readability. It doesn't simulate color blindness or check non-text contrast.
-- **No saved history:** Palettes aren't stored between visits.
+- **Color blindness is an approximation:** The preview uses standard simulation matrices, which show typical cases. Individual vision varies.
+- **History stays on one device:** Recent palettes are stored in your browser, so they don't sync between devices and are lost if browser storage is cleared.
 - **Modern browsers only:** Older browsers may not support every feature.
 
 ## Getting started
@@ -65,7 +69,7 @@ No API key, account, or server is needed. The whole source code is public on Git
 1. Clone or download this repository.
 2. Open the folder in VS Code.
 3. Right-click `index.html` and choose **Open with Live Server**.
-4. Click **Choose a photo** and pick any image.
+4. Click **Choose a photo** and pick any image, or drag one onto the page.
 
 You can also open `index.html` directly in a browser, but Live Server is recommended because the app uses JavaScript modules, which browsers block when a page is opened from a file path.
 
@@ -73,21 +77,23 @@ You can also open `index.html` directly in a browser, but Live Server is recomme
 
 ```
 PrismKoi/
-├── index.html          Page layout and sidebar
+├── index.html            Page layout and sidebar
 ├── css/
-│   └── style.css       Styles, layout, and animations
+│   └── style.css         Styles, layout, and animations
 ├── js/
-│   ├── app.js          Connects the page to the color tools
-│   ├── background.js   Animated 3D background (Three.js)
-│   ├── extract.js      Palette extraction (k-means)
-│   ├── names.js        Named color lookup
-│   ├── mood.js         Mood description and HSL conversion
-│   ├── preview.js      Live preview mockup and color roles
-│   ├── harmony.js      Harmony color rules
-│   ├── contrast.js     WCAG contrast checks
-│   └── export.js       Code generation for each export format
+│   ├── app.js            Connects the page to the color tools
+│   ├── background.js     Animated 3D background (Three.js)
+│   ├── extract.js        Palette extraction (k-means)
+│   ├── names.js          Named color lookup
+│   ├── mood.js           Mood description and HSL conversion
+│   ├── preview.js        Live preview mockup and color roles
+│   ├── harmony.js        Harmony color rules
+│   ├── contrast.js       WCAG contrast checks
+│   ├── colorblind.js     Color blindness simulation
+│   ├── history.js        Recent palettes (localStorage)
+│   └── export.js         Code generation for each export format
 ├── assets/
-│   └── banner.png      Project banner
+│   └── banner.png        Project banner
 ├── LICENSE
 └── README.md
 ```
@@ -121,22 +127,23 @@ For larger changes, please open an issue first so we can discuss the approach.
 ### Good first issues
 
 - Add more colors to the named color list in `js/names.js`.
-- Add a color-blindness preview to the live preview section.
 - Add a new export format, such as Figma-style variables JSON.
+- Add a downloadable PNG swatch image.
 - Improve the layout or keyboard accessibility of the sidebar.
-- Add a "copy to clipboard" confirmation that works on mobile.
+- Add keyboard shortcuts for moving between swatches.
 
 ## Roadmap
 
-- Color-blindness simulation
 - A downloadable PNG swatch image
 - Dark-mode palette generation
-- Saved palette history in local storage
+- Editable swatches, where you type a hex code and see the preview update
+- Shareable links that encode a palette in the URL
 
 ## Acknowledgements
 
 - [Three.js](https://threejs.org/) for the 3D background
 - The [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) guidelines for contrast calculations
+- Machado, Oliveira, and Fernandes (2009) for the color blindness simulation matrices
 
 ## Project status
 
