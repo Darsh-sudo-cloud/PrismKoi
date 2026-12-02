@@ -4,6 +4,7 @@ import { checkAllPairs } from "./contrast.js";
 import { describeMood } from "./mood.js";
 import { renderPreview } from "./preview.js";
 import { nearestColorName } from "./names.js";
+import { generateHarmony } from "./harmony.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
@@ -14,6 +15,9 @@ const paletteEl = document.getElementById("palette");
 const previewSection = document.getElementById("live-preview");
 const mockupEl = document.getElementById("mockup");
 const rolesEl = document.getElementById("roles");
+const harmonySection = document.getElementById("harmony");
+const ruleSelect = document.getElementById("rule");
+const harmonyEl = document.getElementById("harmony-palette");
 const contrastSection = document.getElementById("contrast");
 const contrastList = document.getElementById("contrast-list");
 const exportSection = document.getElementById("export");
@@ -32,6 +36,7 @@ fileInput.addEventListener("change", (event) => {
   moodText.textContent = "";
   paletteEl.innerHTML = "";
   previewSection.hidden = true;
+  harmonySection.hidden = true;
   contrastSection.hidden = true;
   exportSection.hidden = true;
 
@@ -55,6 +60,9 @@ fileInput.addEventListener("change", (event) => {
     renderPreview(currentPalette, mockupEl, rolesEl);
     previewSection.hidden = false;
 
+    showHarmony();
+    harmonySection.hidden = false;
+
     showContrast(currentPalette);
     contrastSection.hidden = false;
 
@@ -65,6 +73,7 @@ fileInput.addEventListener("change", (event) => {
   preview.hidden = false;
 });
 
+ruleSelect.addEventListener("change", showHarmony);
 formatSelect.addEventListener("change", updateExport);
 
 copyBtn.addEventListener("click", async () => {
@@ -77,6 +86,32 @@ copyBtn.addEventListener("click", async () => {
     console.error(err);
   }
 });
+
+// Draws the harmony colors for the base (first) color and the chosen rule.
+function showHarmony() {
+  if (currentPalette.length === 0) return;
+
+  const colors = generateHarmony(currentPalette[0].rgb, ruleSelect.value);
+  harmonyEl.innerHTML = "";
+
+  for (const rgb of colors) {
+    const hex = rgbToHex(rgb);
+
+    const swatch = document.createElement("div");
+    swatch.className = "swatch";
+
+    const block = document.createElement("div");
+    block.className = "swatch-color";
+    block.style.background = hex;
+
+    const label = document.createElement("div");
+    label.className = "swatch-label";
+    label.textContent = hex;
+
+    swatch.append(block, label);
+    harmonyEl.append(swatch);
+  }
+}
 
 // Shows the mood name and description for the palette.
 function showMood(palette) {

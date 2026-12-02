@@ -260,3 +260,11 @@ main {
   font-size: 0.85rem;
   white-space: pre;
 }
+.harmony {
+  margin-top: 2rem;
+}
+
+.harmony h2 {
+  font-size: 1.1rem;
+  text-align: center;
+}
