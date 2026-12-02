@@ -3,6 +3,7 @@ import { toCssVariables, toTailwind, toJson } from "./export.js";
 import { checkAllPairs } from "./contrast.js";
 import { describeMood } from "./mood.js";
 import { renderPreview } from "./preview.js";
+import { nearestColorName } from "./names.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
@@ -40,7 +41,11 @@ fileInput.addEventListener("change", (event) => {
     const pixels = getPixels(preview);
     const raw = extractPalette(pixels, 6);
 
-    currentPalette = raw.map((c) => ({ hex: rgbToHex(c.rgb), rgb: c.rgb }));
+    currentPalette = raw.map((c) => ({
+      hex: rgbToHex(c.rgb),
+      rgb: c.rgb,
+      name: nearestColorName(c.rgb),
+    }));
 
     showPalette(currentPalette);
     statusText.textContent = `Found ${currentPalette.length} main colors.`;
@@ -136,6 +141,7 @@ function getPixels(img) {
   return pixels;
 }
 
+// Draws one swatch per color, showing the color, its name, and its hex code.
 function showPalette(palette) {
   paletteEl.innerHTML = "";
   for (const color of palette) {
@@ -148,8 +154,14 @@ function showPalette(palette) {
 
     const label = document.createElement("div");
     label.className = "swatch-label";
-    label.textContent = color.hex;
 
+    const name = document.createElement("strong");
+    name.textContent = color.name;
+
+    const hex = document.createElement("div");
+    hex.textContent = color.hex;
+
+    label.append(name, hex);
     swatch.append(block, label);
     paletteEl.append(swatch);
   }
