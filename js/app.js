@@ -1,5 +1,5 @@
 import { extractPalette, rgbToHex } from "./extract.js";
-import { toCssVariables, toTailwind, toJson } from "./export.js";
+import { FORMATS, getFormat, buildExport } from "./export.js";
 import { checkAllPairs } from "./contrast.js";
 import { describeMood } from "./mood.js";
 import { renderPreview } from "./preview.js";
@@ -20,13 +20,38 @@ const ruleSelect = document.getElementById("rule");
 const harmonyEl = document.getElementById("harmony-palette");
 const contrastSection = document.getElementById("contrast");
 const contrastList = document.getElementById("contrast-list");
-const exportSection = document.getElementById("export");
-const formatSelect = document.getElementById("format");
 const exportOutput = document.getElementById("export-output");
+
+const formatSelect = document.getElementById("format");
+const formatNote = document.getElementById("format-note");
+const namingSelect = document.getElementById("naming");
+const colorFormatSelect = document.getElementById("color-format");
+const commentsCheckbox = document.getElementById("include-comments");
 const copyBtn = document.getElementById("copy-btn");
+const downloadBtn = document.getElementById("download-btn");
 
 const MAX_SIZE = 120;
 let currentPalette = [];
+
+// Fill the format dropdown in groups, straight from the FORMATS list in export.js.
+function populateFormats() {
+  const groups = {};
+  for (const f of FORMATS) {
+    if (!groups[f.group]) groups[f.group] = [];
+    groups[f.group].push(f);
+  }
+  for (const [group, items] of Object.entries(groups)) {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = group;
+    for (const f of items) {
+      const option = document.createElement("option");
+      option.value = f.id;
+      option.textContent = f.label;
+      optgroup.append(option);
+    }
+    formatSelect.append(optgroup);
+  }
+}
 
 fileInput.addEventListener("change", (event) => {
   const file = event.target.files[0];
@@ -38,7 +63,6 @@ fileInput.addEventListener("change", (event) => {
   previewSection.hidden = true;
   harmonySection.hidden = true;
   contrastSection.hidden = true;
-  exportSection.hidden = true;
 
   const url = URL.createObjectURL(file);
   preview.onload = () => {
@@ -66,15 +90,22 @@ fileInput.addEventListener("change", (event) => {
     showContrast(currentPalette);
     contrastSection.hidden = false;
 
-    exportSection.hidden = false;
     updateExport();
+
+    // Tell the 3D background to switch to the new colors.
+    window.dispatchEvent(
+      new CustomEvent("palette-change", { detail: currentPalette.map((c) => c.hex) })
+    );
   };
   preview.src = url;
   preview.hidden = false;
 });
 
 ruleSelect.addEventListener("change", showHarmony);
-formatSelect.addEventListener("change", updateExport);
+
+for (const control of [formatSelect, namingSelect, colorFormatSelect, commentsCheckbox]) {
+  control.addEventListener("change", updateExport);
+}
 
 copyBtn.addEventListener("click", async () => {
   try {
@@ -86,6 +117,35 @@ copyBtn.addEventListener("click", async () => {
     console.error(err);
   }
 });
+
+downloadBtn.addEventListener("click", () => {
+  if (currentPalette.length === 0) return;
+  const format = getFormat(formatSelect.value);
+  const blob = new Blob([exportOutput.textContent], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `prismkoi-palette.${format.ext}`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Writes the code for the current options into the output box.
+function updateExport() {
+  const format = getFormat(formatSelect.value);
+  formatNote.textContent = format.note;
+
+  if (currentPalette.length === 0) {
+    exportOutput.textContent = "Upload a photo to generate code.";
+    return;
+  }
+
+  exportOutput.textContent = buildExport(format.id, currentPalette, {
+    naming: namingSelect.value,
+    colorFormat: colorFormatSelect.value,
+    comments: commentsCheckbox.checked,
+  });
+}
 
 // Draws the harmony colors for the base (first) color and the chosen rule.
 function showHarmony() {
@@ -122,14 +182,6 @@ function showMood(palette) {
   detail.className = "mood-detail";
   detail.textContent = mood.description;
   moodText.append(document.createElement("br"), detail);
-}
-
-// Writes the code for the selected format into the output box.
-function updateExport() {
-  const format = formatSelect.value;
-  if (format === "css") exportOutput.textContent = toCssVariables(currentPalette);
-  if (format === "tailwind") exportOutput.textContent = toTailwind(currentPalette);
-  if (format === "json") exportOutput.textContent = toJson(currentPalette);
 }
 
 // Draws one row per color pair, with a sample showing the text on the background.
@@ -201,3 +253,6 @@ function showPalette(palette) {
     paletteEl.append(swatch);
   }
 }
+
+populateFormats();
+updateExport();

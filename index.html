@@ -3,79 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PrismKoi</title>
+  <title>PrismKoi · Photo to Color Palette</title>
+  <meta name="description" content="Turn any photo into a color palette with names, moods, contrast checks, and export code.">
   <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
-  <header>
-    <h1>PrismKoi</h1>
-    <p>Turn any photo into a color palette.</p>
-  </header>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <main>
-    <label class="upload-box">
-      <input type="file" id="file-input" accept="image/*">
-      <span>Choose a photo</span>
-    </label>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Export options">
+      <div class="brand">PrismKoi</div>
+      <h2 class="sidebar-title">Export</h2>
 
-    <img id="preview" alt="Your uploaded photo" hidden>
-    <canvas id="work-canvas" hidden></canvas>
+      <label class="field">
+        <span>Format</span>
+        <select id="format"></select>
+      </label>
+      <p id="format-note" class="field-note"></p>
 
-    <p id="status"></p>
-    <p id="mood" class="mood"></p>
-    <div id="palette" class="palette"></div>
-
-    <section id="live-preview" class="live-preview" hidden>
-      <h2>Live preview</h2>
-      <p class="contrast-help">
-        Colors are assigned by role: the lightest becomes the background, the darkest the text,
-        and the most common the primary color.
-      </p>
-      <div id="mockup" class="mockup"></div>
-      <div id="roles" class="roles"></div>
-    </section>
-
-    <section id="harmony" class="harmony" hidden>
-      <h2>Harmony</h2>
-      <p class="contrast-help">
-        Colors that work well together, based on the color wheel.
-        The base is the most common color in your photo.
-      </p>
-      <div class="export-controls">
-        <select id="rule">
-          <option value="complementary">Complementary</option>
-          <option value="analogous">Analogous</option>
-          <option value="triadic">Triadic</option>
-          <option value="split">Split complementary</option>
-          <option value="monochrome">Monochrome</option>
+      <label class="field">
+        <span>Color names</span>
+        <select id="naming">
+          <option value="kebab">prism-1 (kebab-case)</option>
+          <option value="camel">prism1 (camelCase)</option>
+          <option value="semantic">Roles (primary, accent...)</option>
         </select>
-      </div>
-      <div id="harmony-palette" class="palette"></div>
-    </section>
+      </label>
 
-    <section id="contrast" class="contrast" hidden>
-      <h2>Contrast check</h2>
-      <p class="contrast-help">
-        Each pair shows how readable text is when one color is on top of the other.
-        A ratio of 4.5:1 or higher passes for normal text.
-      </p>
-      <div id="contrast-list" class="contrast-list"></div>
-    </section>
-
-    <section id="export" class="export" hidden>
-      <h2>Export code</h2>
-      <div class="export-controls">
-        <select id="format">
-          <option value="css">CSS variables</option>
-          <option value="tailwind">Tailwind config</option>
-          <option value="json">JSON tokens</option>
+      <label class="field">
+        <span>Color values</span>
+        <select id="color-format">
+          <option value="hex">HEX (#ff7a2f)</option>
+          <option value="rgb">RGB (rgb(255, 122, 47))</option>
+          <option value="hsl">HSL (hsl(19, 100%, 59%))</option>
         </select>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="include-comments">
+        <span>Add color names as comments</span>
+      </label>
+
+      <div class="sidebar-actions">
         <button id="copy-btn" type="button">Copy code</button>
+        <button id="download-btn" type="button" class="ghost">Download file</button>
       </div>
-      <pre id="export-output"></pre>
-    </section>
-  </main>
 
+      <p class="sidebar-foot">Runs entirely in your browser. MIT licensed.</p>
+    </aside>
+
+    <main class="content">
+      <header class="hero">
+        <h1>PrismKoi</h1>
+        <p>Turn any photo into a color palette.</p>
+      </header>
+
+      <section class="card upload-card">
+        <label class="upload-box">
+          <input type="file" id="file-input" accept="image/*">
+          <span>Choose a photo</span>
+        </label>
+
+        <img id="preview" alt="Your uploaded photo" hidden>
+        <canvas id="work-canvas" hidden></canvas>
+
+        <p id="status"></p>
+        <p id="mood" class="mood"></p>
+      </section>
+
+      <div id="palette" class="palette"></div>
+
+      <section id="live-preview" class="card" hidden>
+        <h2>Live preview</h2>
+        <p class="section-help">
+          Colors are assigned by role: the lightest becomes the background, the darkest the text,
+          and the most common the primary color.
+        </p>
+        <div id="mockup" class="mockup"></div>
+        <div id="roles" class="roles"></div>
+      </section>
+
+      <section id="harmony" class="card" hidden>
+        <h2>Harmony</h2>
+        <p class="section-help">
+          Colors that work well together, based on the color wheel.
+          The base is the most common color in your photo.
+        </p>
+        <div class="controls">
+          <select id="rule" aria-label="Harmony rule">
+            <option value="complementary">Complementary</option>
+            <option value="analogous">Analogous</option>
+            <option value="triadic">Triadic</option>
+            <option value="split">Split complementary</option>
+            <option value="monochrome">Monochrome</option>
+          </select>
+        </div>
+        <div id="harmony-palette" class="palette"></div>
+      </section>
+
+      <section id="contrast" class="card" hidden>
+        <h2>Contrast check</h2>
+        <p class="section-help">
+          Each pair shows how readable text is when one color is on top of the other.
+          A ratio of 4.5:1 or higher passes for normal text.
+        </p>
+        <div id="contrast-list" class="contrast-list"></div>
+      </section>
+
+      <section id="export" class="card">
+        <h2>Code output</h2>
+        <pre id="export-output">Upload a photo to generate code.</pre>
+      </section>
+      <footer class="site-footer">Made by Darsh Vora</footer>
+    </main>
+  </div>
+
+  <script type="module" src="js/background.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
