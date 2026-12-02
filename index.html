@@ -23,6 +23,19 @@
 
     <p id="status"></p>
     <div id="palette" class="palette"></div>
+
+    <section id="export" class="export" hidden>
+      <h2>Export code</h2>
+      <div class="export-controls">
+        <select id="format">
+          <option value="css">CSS variables</option>
+          <option value="tailwind">Tailwind config</option>
+          <option value="json">JSON tokens</option>
+        </select>
+        <button id="copy-btn" type="button">Copy code</button>
+      </div>
+      <pre id="export-output"></pre>
+    </section>
   </main>
 
   <script type="module" src="js/app.js"></script>

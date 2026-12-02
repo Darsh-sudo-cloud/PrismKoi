@@ -67,3 +67,39 @@ main {
   padding: 0.4rem;
   background: #fff;
 }
+.export {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.export h2 {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.export-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.export select,
+.export button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#export-output {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.85rem;
+  white-space: pre;
+}

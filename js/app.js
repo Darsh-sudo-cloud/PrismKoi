@@ -1,12 +1,18 @@
 import { extractPalette, rgbToHex } from "./extract.js";
+import { toCssVariables, toTailwind, toJson } from "./export.js";
 
 const fileInput = document.getElementById("file-input");
 const preview = document.getElementById("preview");
 const canvas = document.getElementById("work-canvas");
 const statusText = document.getElementById("status");
 const paletteEl = document.getElementById("palette");
+const exportSection = document.getElementById("export");
+const formatSelect = document.getElementById("format");
+const exportOutput = document.getElementById("export-output");
+const copyBtn = document.getElementById("copy-btn");
 
-const MAX_SIZE = 120; // shrink the photo to this many pixels wide/tall for speed
+const MAX_SIZE = 120;
+let currentPalette = [];
 
 fileInput.addEventListener("change", (event) => {
   const file = event.target.files[0];
@@ -14,18 +20,46 @@ fileInput.addEventListener("change", (event) => {
 
   statusText.textContent = "Reading photo...";
   paletteEl.innerHTML = "";
+  exportSection.hidden = true;
 
   const url = URL.createObjectURL(file);
   preview.onload = () => {
     URL.revokeObjectURL(url);
     const pixels = getPixels(preview);
-    const palette = extractPalette(pixels, 6);
-    showPalette(palette);
-    statusText.textContent = `Found ${palette.length} main colors.`;
+    const raw = extractPalette(pixels, 6);
+
+    // Store each color as both hex and rgb so every export format can use it.
+    currentPalette = raw.map((c) => ({ hex: rgbToHex(c.rgb), rgb: c.rgb }));
+
+    showPalette(currentPalette);
+    statusText.textContent = `Found ${currentPalette.length} main colors.`;
+    exportSection.hidden = false;
+    updateExport();
   };
   preview.src = url;
   preview.hidden = false;
 });
+
+formatSelect.addEventListener("change", updateExport);
+
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(exportOutput.textContent);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => (copyBtn.textContent = "Copy code"), 1500);
+  } catch (err) {
+    copyBtn.textContent = "Copy failed";
+    console.error(err);
+  }
+});
+
+// Writes the code for the selected format into the output box.
+function updateExport() {
+  const format = formatSelect.value;
+  if (format === "css") exportOutput.textContent = toCssVariables(currentPalette);
+  if (format === "tailwind") exportOutput.textContent = toTailwind(currentPalette);
+  if (format === "json") exportOutput.textContent = toJson(currentPalette);
+}
 
 // Draws the image onto a small canvas and returns its pixels as [r, g, b] arrays.
 function getPixels(img) {
@@ -39,7 +73,6 @@ function getPixels(img) {
 
   const pixels = [];
   for (let i = 0; i < data.length; i += 4) {
-    // Skip transparent pixels (alpha below 128).
     if (data[i + 3] < 128) continue;
     pixels.push([data[i], data[i + 1], data[i + 2]]);
   }
@@ -49,18 +82,16 @@ function getPixels(img) {
 function showPalette(palette) {
   paletteEl.innerHTML = "";
   for (const color of palette) {
-    const hex = rgbToHex(color.rgb);
-
     const swatch = document.createElement("div");
     swatch.className = "swatch";
 
     const block = document.createElement("div");
     block.className = "swatch-color";
-    block.style.background = hex;
+    block.style.background = color.hex;
 
     const label = document.createElement("div");
     label.className = "swatch-label";
-    label.textContent = hex;
+    label.textContent = color.hex;
 
     swatch.append(block, label);
     paletteEl.append(swatch);
