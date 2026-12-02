@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="PrismKoi banner" width="100%">
+<img src="assets/banner.png" alt="PrismKoi banner" width="720" height="2000">
 </p>
 
 <h1 align="center">PrismKoi</h1>
